@@ -1,5 +1,5 @@
 ﻿# Taller 1 - Semana 06: El tablero de platos (Integrante 2 - Windows)
-# Integrantes: Angelie Cushicagua - Salazar
+# Integrantes: Angelie Cushicagua - Erick Salazar
 # Fecha: 2026-12-11
 
 # W1: Procesos y nucleos
