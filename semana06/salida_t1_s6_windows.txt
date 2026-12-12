@@ -1,0 +1,284 @@
+﻿**********************
+Inicio de la transcripción de Windows PowerShell
+Hora de inicio: 20261211164914
+Nombre de usuario: FabbyGuarnizo\FaBBy
+Usuario RunAs: FabbyGuarnizo\FaBBy
+Nombre de la configuración: 
+Máquina: FABBYGUARNIZO (Microsoft Windows NT 10.0.26300.0)
+Aplicación host: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Id. de proceso: 10080
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+La transcripción ha comenzado. El archivo de salida es .\salida_t1_s6_windows.txt
+PS C:\Users\FaBBy\Documents\portaforlio-so-cushicagua-salazar\semana06> (Get-Process).Count
+284
+PS C:\Users\FaBBy\Documents\portaforlio-so-cushicagua-salazar\semana06> $env:NUMBER_OF_PROCESSORS
+8
+PS C:\Users\FaBBy\Documents\portaforlio-so-cushicagua-salazar\semana06> $PID
+10080
+PS C:\Users\FaBBy\Documents\portaforlio-so-cushicagua-salazar\semana06> Get-Process -Id $PID | Select-Object Id, ProcessName, StartTime, CPU, @{n='Hilos';e={$_.Threads.Count}}
+
+
+Id          : 10080
+ProcessName : powershell
+StartTime   : 11/12/2026 14:56:23
+CPU         : 10,96875
+Hilos       : 14
+
+
+
+PS C:\Users\FaBBy\Documents\portaforlio-so-cushicagua-salazar\semana06> Get-CimInstance Win32_Process -Filter "ProcessId=$PID" | Select-Object ProcessId, ParentProcessId, Name
+
+ProcessId ParentProcessId Name
+--------- --------------- ----
+    10080            8352 powershell.exe
+
+
+PS C:\Users\FaBBy\Documents\portaforlio-so-cushicagua-salazar\semana06> $p = $PID; while ($p) { $c = Get-CimInstance Win32_Process -Filter "ProcessId=$p"
+  if (-not $c) { "  $p (ya no existe)"; break }; "{0,6} {1}" -f $c.ProcessId, $c.Name; $p = $c.ParentProcessId }
+ 10080 powershell.exe
+  8352 explorer.exe
+  6880 (ya no existe)
+PS C:\Users\FaBBy\Documents\portaforlio-so-cushicagua-salazar\semana06> Get-Process -IncludeUserName | Group-Object UserName | Sort-Object Count -Descending | Select-Object Count, Name
+>> ErrorTerminación(Get-Process): "El parámetro 'IncludeUserName' requiere permisos de usuario elevados. Intente ejecutar el comando de nuevo en una sesión que se haya abierto con permisos de usuario elevados (es decir, Ejecutar como administrador)."
+Get-Process : El parámetro 'IncludeUserName' requiere permisos de usuario elevados. Intente ejecutar el comando de 
+nuevo en una sesión que se haya abierto con permisos de usuario elevados (es decir, Ejecutar como administrador).
+En línea: 1 Carácter: 1
++ Get-Process -IncludeUserName | Group-Object UserName | Sort-Object Co ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-Process], InvalidOperationException
+    + FullyQualifiedErrorId : IncludeUserNameRequiresElevation,Microsoft.PowerShell.Commands.GetProcessCommand
+Get-Process : El parámetro 'IncludeUserName' requiere permisos de usuario
+elevados. Intente ejecutar el comando de nuevo en una sesión que se haya
+abierto con permisos de usuario elevados (es decir, Ejecutar como
+administrador).
+En línea: 1 Carácter: 1
++ Get-Process -IncludeUserName | Group-Object UserName | Sort-Object Co ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Get-Process], Invalid
+   OperationException
+    + FullyQualifiedErrorId : IncludeUserNameRequiresElevation,Microsoft.P
+   owerShell.Commands.GetProcessCommand
+
+PS C:\Users\FaBBy\Documents\portaforlio-so-cushicagua-salazar\semana06> $p = Start-Process powershell -ArgumentList '-NoProfile','-Command','Start-Sleep 300' -WindowStyle Minimized -PassThru
+PS C:\Users\FaBBy\Documents\portaforlio-so-cushicagua-salazar\semana06> Start-Sleep 2; (Get-Process -Id $p.Id).Threads | Group-Object ThreadState, WaitReason | Select-Object Count, Name
+
+Count Name
+----- ----
+   15 Wait, UserRequest
+    7 Wait, EventPairLow
+    1 Wait, ExecutionDelay
+
+
+PS C:\Users\FaBBy\Documents\portaforlio-so-cushicagua-salazar\semana06> Start-Process cmd -ArgumentList '/c','start','/min','ping','-n','120','127.0.0.1' -WindowStyle Hidden
+PS C:\Users\FaBBy\Documents\portaforlio-so-cushicagua-salazar\semana06> Start-Sleep 2; Get-CimInstance Win32_Process -Filter "Name='PING.EXE'" | Select-Object ProcessId, ParentProcessId
+
+ProcessId ParentProcessId
+--------- ---------------
+    15392           11604
+
+
+PS C:\Users\FaBBy\Documents\portaforlio-so-cushicagua-salazar\semana06> Get-Process -Id <ParentProcessId>
+En línea: 1 Carácter: 17
++ Get-Process -Id <ParentProcessId>
++                 ~
+El operador '<' está reservado para uso futuro.
+En línea: 1 Carácter: 17
++ Get-Process -Id <ParentProcessId>
++                 ~
+El operador '<' está reservado para uso futuro.
+    + CategoryInfo          : ParserError: (:) [], ParentContainsErrorReco
+   rdException
+    + FullyQualifiedErrorId : RedirectionNotSupported
+
+PS C:\Users\FaBBy\Documents\portaforlio-so-cushicagua-salazar\semana06> -Id $p.Id; Stop-Process -Name PING
+-Id : El término '-Id' no se reconoce como nombre de un cmdlet, función, archivo de script o programa ejecutable. 
+Compruebe si escribió correctamente el nombre o, si incluyó una ruta de acceso, compruebe que dicha ruta es correcta e 
+inténtelo de nuevo.
+En línea: 1 Carácter: 1
++ -Id $p.Id; Stop-Process -Name PING
++ ~~~
+    + CategoryInfo          : ObjectNotFound: (-Id:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+-Id : El término '-Id' no se reconoce como nombre de un cmdlet, función,
+archivo de script o programa ejecutable. Compruebe si escribió
+correctamente el nombre o, si incluyó una ruta de acceso, compruebe que
+dicha ruta es correcta e inténtelo de nuevo.
+En línea: 1 Carácter: 1
++ -Id $p.Id; Stop-Process -Name PING
++ ~~~
+    + CategoryInfo          : ObjectNotFound: (-Id:String) [], CommandNotF
+   oundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\Users\FaBBy\Documents\portaforlio-so-cushicagua-salazar\semana06> -Id 11604
+-Id : El término '-Id' no se reconoce como nombre de un cmdlet, función, archivo de script o programa ejecutable. 
+Compruebe si escribió correctamente el nombre o, si incluyó una ruta de acceso, compruebe que dicha ruta es correcta e 
+inténtelo de nuevo.
+En línea: 1 Carácter: 1
++ -Id 11604
++ ~~~
+    + CategoryInfo          : ObjectNotFound: (-Id:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+-Id : El término '-Id' no se reconoce como nombre de un cmdlet, función,
+archivo de script o programa ejecutable. Compruebe si escribió
+correctamente el nombre o, si incluyó una ruta de acceso, compruebe que
+dicha ruta es correcta e inténtelo de nuevo.
+En línea: 1 Carácter: 1
++ -Id 11604
++ ~~~
+    + CategoryInfo          : ObjectNotFound: (-Id:String) [], CommandNotF
+   oundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+PS C:\Users\FaBBy\Documents\portaforlio-so-cushicagua-salazar\semana06> -Id $p.Id; Stop-Process -Name PING
+-Id : El término '-Id' no se reconoce como nombre de un cmdlet, función, archivo de script o programa ejecutable. 
+Compruebe si escribió correctamente el nombre o, si incluyó una ruta de acceso, compruebe que dicha ruta es correcta e 
+inténtelo de nuevo.
+En línea: 1 Carácter: 1
++ -Id $p.Id; Stop-Process -Name PING
++ ~~~
+    + CategoryInfo          : ObjectNotFound: (-Id:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+-Id : El término '-Id' no se reconoce como nombre de un cmdlet, función,
+archivo de script o programa ejecutable. Compruebe si escribió
+correctamente el nombre o, si incluyó una ruta de acceso, compruebe que
+dicha ruta es correcta e inténtelo de nuevo.
+En línea: 1 Carácter: 1
++ -Id $p.Id; Stop-Process -Name PING
++ ~~~
+    + CategoryInfo          : ObjectNotFound: (-Id:String) [], CommandNotF
+   oundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+
+Stop-Process : No se encuentra ningún proceso con el nombre "PING". Compruebe el nombre del proceso y ejecute de nuevo 
+el cmdlet.
+En línea: 1 Carácter: 12
++ -Id $p.Id; Stop-Process -Name PING
++            ~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (PING:String) [Stop-Process], ProcessCommandException
+    + FullyQualifiedErrorId : NoProcessFoundForGivenName,Microsoft.PowerShell.Commands.StopProcessCommand
+Stop-Process : No se encuentra ningún proceso con el nombre "PING".
+Compruebe el nombre del proceso y ejecute de nuevo el cmdlet.
+En línea: 1 Carácter: 12
++ -Id $p.Id; Stop-Process -Name PING
++            ~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (PING:String) [Stop-Process]
+   , ProcessCommandException
+    + FullyQualifiedErrorId : NoProcessFoundForGivenName,Microsoft.PowerSh
+   ell.Commands.StopProcessCommand
+
+PS C:\Users\FaBBy\Documents\portaforlio-so-cushicagua-salazar\semana06> Get-Process -Id 11604
+Get-Process : No se encuentra ningún proceso con el identificador 11604.
+En línea: 1 Carácter: 1
++ Get-Process -Id 11604
++ ~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (11604:Int32) [Get-Process], ProcessCommandException
+    + FullyQualifiedErrorId : NoProcessFoundForGivenId,Microsoft.PowerShell.Commands.GetProcessCommand
+Get-Process : No se encuentra ningún proceso con el identificador 11604.
+En línea: 1 Carácter: 1
++ Get-Process -Id 11604
++ ~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (11604:Int32) [Get-Process],
+    ProcessCommandException
+    + FullyQualifiedErrorId : NoProcessFoundForGivenId,Microsoft.PowerShel
+   l.Commands.GetProcessCommand
+
+PS C:\Users\FaBBy\Documents\portaforlio-so-cushicagua-salazar\semana06> Stop-Process -Id $p.Id; Stop-Process -Name PING
+Stop-Process : No se encuentra ningún proceso con el identificador 24080.
+En línea: 1 Carácter: 1
++ Stop-Process -Id $p.Id; Stop-Process -Name PING
++ ~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (24080:Int32) [Stop-Process], ProcessCommandException
+    + FullyQualifiedErrorId : NoProcessFoundForGivenId,Microsoft.PowerShell.Commands.StopProcessCommand
+Stop-Process : No se encuentra ningún proceso con el identificador 24080.
+En línea: 1 Carácter: 1
++ Stop-Process -Id $p.Id; Stop-Process -Name PING
++ ~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (24080:Int32) [Stop-Process]
+   , ProcessCommandException
+    + FullyQualifiedErrorId : NoProcessFoundForGivenId,Microsoft.PowerShel
+   l.Commands.StopProcessCommand
+
+Stop-Process : No se encuentra ningún proceso con el nombre "PING". Compruebe el nombre del proceso y ejecute de nuevo 
+el cmdlet.
+En línea: 1 Carácter: 25
++ Stop-Process -Id $p.Id; Stop-Process -Name PING
++                         ~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (PING:String) [Stop-Process], ProcessCommandException
+    + FullyQualifiedErrorId : NoProcessFoundForGivenName,Microsoft.PowerShell.Commands.StopProcessCommand
+Stop-Process : No se encuentra ningún proceso con el nombre "PING".
+Compruebe el nombre del proceso y ejecute de nuevo el cmdlet.
+En línea: 1 Carácter: 25
++ Stop-Process -Id $p.Id; Stop-Process -Name PING
++                         ~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (PING:String) [Stop-Process]
+   , ProcessCommandException
+    + FullyQualifiedErrorId : NoProcessFoundForGivenName,Microsoft.PowerSh
+   ell.Commands.StopProcessCommand
+
+PS C:\Users\FaBBy\Documents\portaforlio-so-cushicagua-salazar\semana06> $q = Start-Process powershell -ArgumentList '-NoProfile','-Command','while($true){}' -WindowStyle Minimized -PassThru
+PS C:\Users\FaBBy\Documents\portaforlio-so-cushicagua-salazar\semana06> $q.PriorityClass = 'BelowNormal'; $q.Refresh(); $q | Select-Object Id, PriorityClass, BasePriority
+
+   Id PriorityClass BasePriority
+   -- ------------- ------------
+21044   BelowNormal            6
+
+
+PS C:\Users\FaBBy\Documents\portaforlio-so-cushicagua-salazar\semana06> $q.PriorityClass = 'RealTime'; $q.Refresh(); $q | Select-Object Id, PriorityClass, BasePriority
+Excepción al establecer "PriorityClass": "No se puede procesar la solicitud porque el proceso (21044) ha terminado."
+En línea: 1 Carácter: 1
++ $q.PriorityClass = 'RealTime'; $q.Refresh(); $q | Select-Object Id, P ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], SetValueInvocationException
+    + FullyQualifiedErrorId : ExceptionWhenSetting
+Excepción al establecer "PriorityClass": "No se puede procesar la
+solicitud porque el proceso (21044) ha terminado."
+En línea: 1 Carácter: 1
++ $q.PriorityClass = 'RealTime'; $q.Refresh(); $q | Select-Object Id, P ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (:) [], SetValueInvocationExce
+   ption
+    + FullyQualifiedErrorId : ExceptionWhenSetting
+
+
+   Id PriorityClass BasePriority
+   -- ------------- ------------
+21044
+
+
+PS C:\Users\FaBBy\Documents\portaforlio-so-cushicagua-salazar\semana06> Stop-Process -Id $q.Id
+Stop-Process : No se encuentra ningún proceso con el identificador 21044.
+En línea: 1 Carácter: 1
++ Stop-Process -Id $q.Id
++ ~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (21044:Int32) [Stop-Process], ProcessCommandException
+    + FullyQualifiedErrorId : NoProcessFoundForGivenId,Microsoft.PowerShell.Commands.StopProcessCommand
+Stop-Process : No se encuentra ningún proceso con el identificador 21044.
+En línea: 1 Carácter: 1
++ Stop-Process -Id $q.Id
++ ~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (21044:Int32) [Stop-Process]
+   , ProcessCommandException
+    + FullyQualifiedErrorId : NoProcessFoundForGivenId,Microsoft.PowerShel
+   l.Commands.StopProcessCommand
+
+PS C:\Users\FaBBy\Documents\portaforlio-so-cushicagua-salazar\semana06> $env:PLATO = 'lentejas'
+PS C:\Users\FaBBy\Documents\portaforlio-so-cushicagua-salazar\semana06> powershell -NoProfile -Command { "hijo ve: $env:PLATO"; $env:PLATO = 'menestra'; "hijo cambia: $env:PLATO" }
+
+PS C:\Users\FaBBy\Documents\portaforlio-so-cushicagua-salazar\semana06> "padre sigue: $env:PLATO"
+padre sigue: lentejas
+PS C:\Users\FaBBy\Documents\portaforlio-so-cushicagua-salazar\semana06> (Get-ChildItem env:).Count
+48
+PS C:\Users\FaBBy\Documents\portaforlio-so-cushicagua-salazar\semana06> Stop-Transcript
+**********************
+Fin de la transcripción de Windows PowerShell
+Hora de finalización: 20261211202143
+**********************
