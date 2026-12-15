@@ -1,0 +1,64 @@
+﻿**********************
+Inicio de la transcripción de Windows PowerShell
+Hora de inicio: 20261215153950
+Nombre de usuario: FabbyGuarnizo\FaBBy
+Usuario RunAs: FabbyGuarnizo\FaBBy
+Nombre de la configuración: 
+Máquina: FABBYGUARNIZO (Microsoft Windows NT 10.0.26300.0)
+Aplicación host: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
+Id. de proceso: 22128
+PSVersion: 5.1.26100.9818
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.9818
+BuildVersion: 10.0.26100.9818
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+La transcripción ha comenzado. El archivo de salida es .\salida_t1_s7_windows.txt
+PS C:\Users\FaBBy\portaforlio-so-cushicagua-salazar\Semana 7> (Get-Process -Id $PID).Threads.Count
+12
+PS C:\Users\FaBBy\portaforlio-so-cushicagua-salazar\Semana 7> Get-Process | Sort-Object { $_.Threads.Count } -Descending |
+  Select-Object -First 5 Name, Id, @{n='Hilos'; e={$_.Threads.Count}}
+
+Name                  Id Hilos
+----                  -- -----
+System                 4   336
+explorer            8352   188
+Spotify            29544    94
+Memory Compression  3872    66
+msedge             12384    65
+
+
+PS C:\Users\FaBBy\portaforlio-so-cushicagua-salazar\Semana 7> $PID
+22128
+PS C:\Users\FaBBy\portaforlio-so-cushicagua-salazar\Semana 7> (Get-Process -Id $PID).Threads | Select-Object -First 5 Id, ThreadState, PriorityLevel
+
+   Id ThreadState PriorityLevel
+   -- ----------- -------------
+16848        Wait        Normal
+22240        Wait        Normal
+ 7932        Wait       Highest
+25584        Wait        Normal
+19256        Wait        Normal
+
+
+PS C:\Users\FaBBy\portaforlio-so-cushicagua-salazar\Semana 7> $t = { $x = 0; for ($i = 0; $i -lt 10000000; $i++) { $x++ } }
+PS C:\Users\FaBBy\portaforlio-so-cushicagua-salazar\Semana 7> (Measure-Command { & $t; & $t }).TotalSeconds
+6,8084519
+PS C:\Users\FaBBy\portaforlio-so-cushicagua-salazar\Semana 7> (Measure-Command { $j = 1..2 | ForEach-Object { Start-Job $t }; $j | Wait-Job | Out-Null }).TotalSeconds
+44,1498304
+PS C:\Users\FaBBy\portaforlio-so-cushicagua-salazar\Semana 7> Get-Job | Remove-Job
+PS C:\Users\FaBBy\portaforlio-so-cushicagua-salazar\Semana 7> $p = Get-Process -Id $PID; [Convert]::ToString([int64]$p.ProcessorAffinity, 2)
+11111111
+PS C:\Users\FaBBy\portaforlio-so-cushicagua-salazar\Semana 7> $p.ProcessorAffinity = 1
+PS C:\Users\FaBBy\portaforlio-so-cushicagua-salazar\Semana 7> (Measure-Command { $j = 1..2 | ForEach-Object { Start-Job $t }; $j | Wait-Job | Out-Null }).TotalSeconds
+105,3454794
+PS C:\Users\FaBBy\portaforlio-so-cushicagua-salazar\Semana 7> Get-Job | Remove-Job
+PS C:\Users\FaBBy\portaforlio-so-cushicagua-salazar\Semana 7> $p.ProcessorAffinity = [int64][math]::Pow(2, [int]$env:NUMBER_OF_PROCESSORS) - 1
+PS C:\Users\FaBBy\portaforlio-so-cushicagua-salazar\Semana 7> Stop-Transcript
+**********************
+Fin de la transcripción de Windows PowerShell
+Hora de finalización: 20261215155234
+**********************
