@@ -11,8 +11,8 @@
 # Que hace: ejecuta los pasos de Linux de la guia (A1-A4, B1-B3, C1-C3 y el reto)
 #           y guarda la evidencia en un reporte .txt que sube a GitHub.
 # PLANTILLA DE TALLER (Linux): ejemplo ya llenado con la Semana 6 · Taller 2.
-# Uso:    ./semana06_linux.sh            genera el reporte y lo sube a GitHub
-#         ./semana06_linux.sh --sin-git  solo genera el reporte
+# Uso:    ./semana6_t1.sh            genera el reporte y lo sube a GitHub
+#         ./semana6_t1.sh --sin-git  solo genera el reporte
 #
 # PARA UNA PRACTICA NUEVA: copie este archivo, cambie la seccion 1 (DATOS) y
 # reemplace las funciones de la seccion 3 (EL TALLER). La seccion 2 no se toca.

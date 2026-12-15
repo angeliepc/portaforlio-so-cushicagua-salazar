@@ -11,11 +11,10 @@
 # Que hace: W1-W8 de la guia. Cuenta procesos y nucleos, muestra la ficha de
 #           PowerShell, su arbol de ancestros, procesos por dueno, estados de
 #           hilos, un proceso huerfano, prioridades y variables de entorno.
-# Uso:      .\semana06_windows.ps1
+# Uso:      .\semana6_t2.ps1
 #           Si Windows bloquea el script (una sola vez):
 #           Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 # ==============================================================================
-
 # Rotulo para separar cada seccion en la salida
 function Titulo($texto) { Write-Host "`n---------- $texto ----------" -ForegroundColor Cyan }
 
