@@ -23,8 +23,7 @@ set -u
 INTEGRANTES="Angelie Cushicagua - Erick Salazar"
 TITULO="SEMANA 6 · TALLER 2 · RECADOS, RELOJES Y PLATOS DE LA CASA"
 REPORTE="salidas_taller2_s6.txt"            # archivo con la evidencia
-MENSAJE_COMMIT="Semana 6: taller 2 (Linux)"
-ARCHIVOS_GIT="salidas_taller2_s6.txt semana06_linux.sh"
+ARCHIVOS_GIT="salidat2_s6.txt semana06_linux.sh ./cocina.sh"
 
 # ------------------------- 2. AYUDAS (no tocar) -------------------------------
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
