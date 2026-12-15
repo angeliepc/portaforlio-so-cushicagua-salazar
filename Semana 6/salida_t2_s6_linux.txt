@@ -1,0 +1,121 @@
+paulette@localhost:~$ ./cocina.sh
+[4482] cocinando en /tmp/olla.YAoJ
+^C[4482] recado INT: limpio /tmp/olla.YAoJ y termino
+paulette@localhost:~$ echo $?
+0
+paulette@localhost:~$ ls /tmp/olla.*
+ls: no se puede acceder a '/tmp/olla.*': No existe el fichero o el directorio
+paulette@localhost:~$ timeout 3 sleep 10; echo "código: $?"
+código: 124
+paulette@localhost:~$ timeout -s KILL 3 sleep 10; echo "código: $?"
+Terminado (killed)
+código: 137
+paulette@localhost:~$ systemd-run --user --unit=taller6-hola --on-active=60 /usr/bin/touch "$HOME/hola_timer"
+Running timer as unit: taller6-hola.timer
+Will run service as unit: taller6-hola.service
+paulette@localhost:~$ systemctl --user list-timers --no-pager
+NEXT            LEFT LAST               PASSED UNIT             ACTIVATES       
+Fri 2026-12-11…   2s -                       - taller6-hola.ti… taller6-hola.se…
+Sat 2026-12-12…  23h Fri 2026-12-11… 12min ago systemd-tmpfile… systemd-tmpfile…
+-                  - Fri 2026-12-11… 15min ago grub-boot-succe… grub-boot-succe…
+
+3 timers listed.
+Pass --all to see loaded but inactive timers, too.
+paulette@localhost:~$ systemd-run --user --unit=taller6-prueba --on-active=15 /usr/bin/touch "$HOME/hola_timer"
+Running timer as unit: taller6-prueba.timer
+Will run service as unit: taller6-prueba.service
+paulette@localhost:~$ ls -l ~/hola_timer
+-rw-r--r--. 1 paulette paulette 0 dic 11 23:37 /home/paulette/hola_timer
+paulette@localhost:~$ systemctl --user list-timers --all --no-pager
+NEXT            LEFT LAST               PASSED UNIT             ACTIVATES       
+Sat 2026-12-12…  23h Fri 2026-12-11… 14min ago systemd-tmpfile… systemd-tmpfile…
+-                  - Fri 2026-12-11… 17min ago grub-boot-succe… grub-boot-succe…
+-                  - Fri 2026-12-11…   7ms ago taller6-prueba.… taller6-prueba.…
+
+3 timers listed.
+paulette@localhost:~$ systemctl list-timers --no-pager
+NEXT               LEFT LAST              PASSED UNIT            ACTIVATES      
+Fri 2026-12-1…    16min -                      - dnf-makecache.… dnf-makecache.…
+Sat 2026-12-1…    21min Fri 2026-12-11…        - plocate-update… plocate-update…
+Sat 2026-12-1…    40min Fri 2026-12-11…        - logrotate.timer logrotate.serv…
+Sat 2026-12-1…    47min Fri 2026-12-11…        - fwupd-refresh.… fwupd-refresh.…
+Sat 2026-12-1…      23h Fri 2026-12-11… 6min ago systemd-tmpfil… systemd-tmpfil…
+Sun 2026-12-1… 1 day 1h Fri 2026-12-11…        - raid-check.tim… raid-check.ser…
+Mon 2026-12-1…   2 days Fri 2026-12-11…        - fstrim.timer    fstrim.service
+
+7 timers listed.
+Pass --all to see loaded but inactive timers, too.
+paulette@localhost:~$ systemctl cat dnf-makecache.timer
+# /usr/lib/systemd/system/dnf-makecache.timer
+[Unit]
+Description=dnf makecache --timer
+ConditionKernelCommandLine=!rd.live.image
+# See comment in dnf-makecache.service
+ConditionPathExists=!/run/ostree-booted
+Wants=network-online.target
+
+[Timer]
+OnBootSec=10min
+OnUnitInactiveSec=1h
+RandomizedDelaySec=60m
+Unit=dnf-makecache.service
+
+[Install]
+WantedBy=timers.target
+paulette@localhost:~$ crontab -l
+no crontab for paulette
+paulette@localhost:~$ ls /etc/cron.d
+0hourly
+paulette@localhost:~$ systemctl status sshd --no-pager | head -12
+● sshd.service - OpenSSH server daemon
+     Loaded: loaded (/usr/lib/systemd/system/sshd.service; enabled; preset: enabled)
+     Active: active (running) since Fri 2026-12-11 23:17:30 -05; 22min ago
+ Invocation: d91e6a08b39d4b8085f83775b1daaee8
+       Docs: man:sshd(8)
+             man:sshd_config(5)
+   Main PID: 1223 (sshd)
+      Tasks: 1 (limit: 28034)
+     Memory: 1.7M (peak: 2.1M)
+        CPU: 23ms
+     CGroup: /system.slice/sshd.service
+             └─1223 "sshd: /usr/sbin/sshd -D [listener] 0 of 10-100 startups"
+paulette@localhost:~$ ps -o pid,ppid,user,tty,stat,comm -C sshd,crond,chronyd,systemd-journald
+    PID    PPID USER     TT       STAT COMMAND
+    864       1 root     ?        Ss   systemd-journal
+   1062       1 chrony   ?        Ss   chronyd
+   1223       1 root     ?        Ss   sshd
+   1237       1 root     ?        Ss   crond
+paulette@localhost:~$ systemctl list-units --type=service --state=running --no-pager --no-legend | wc -l
+34
+paulette@localhost:~$ systemctl --failed --no-pager
+  UNIT           LOAD   ACTIVE SUB    DESCRIPTION                           
+● mcelog.service loaded failed failed Machine Check Exception Logging Daemon
+
+Legend: LOAD   → Reflects whether the unit definition was properly loaded.
+        ACTIVE → The high-level unit activation state, i.e. generalization of SUB.
+        SUB    → The low-level unit activation state, values depend on unit type.
+
+1 loaded units listed.
+paulette@localhost:~$ journalctl -u crond -n 5 --no-pager
+dic 11 23:17:30 localhost.localdomain systemd[1]: Started crond.service - Command Scheduler.
+dic 11 23:17:30 localhost.localdomain crond[1237]: (CRON) STARTUP (1.7.0)
+dic 11 23:17:30 localhost.localdomain crond[1237]: (CRON) INFO (Syslog will be used instead of sendmail.)
+dic 11 23:17:30 localhost.localdomain crond[1237]: (CRON) INFO (RANDOM_DELAY will be scaled with factor 38% if used.)
+dic 11 23:17:30 localhost.localdomain crond[1237]: (CRON) INFO (running with inotify support)
+paulette@localhost:~$ ./cocina.sh &
+[1] 4672
+paulette@localhost:~$ [4672] cocinando en /tmp/olla.NzG8
+
+paulette@localhost:~$ kill %1
+Terminado
+[4672] recado TERM: limpio /tmp/olla.NzG8 y termino
+paulette@localhost:~$ ./cocina.sh &
+[2] 4979
+[1]   Hecho                   ./cocina.sh
+paulette@localhost:~$ [4979] cocinando en /tmp/olla.EFRR
+
+paulette@localhost:~$ kill -9 %2
+[2]+  Terminado (killed)      ./cocina.sh
+paulette@localhost:~$ rm -f /tmp/olla.*
+paulette@localhost:~$ journalctl -t cocina --since '-10 min' --no-pager
+dic 11 23:50:38 localhost.localdomain cocina[4974]: recibí TERM, limpié /tmp/olla.NzG8
