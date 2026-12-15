@@ -16,7 +16,7 @@ WSManStackVersion: 3.0
 PSRemotingProtocolVersion: 2.3
 SerializationVersion: 1.1.0.1
 **********************
-La transcripción ha comenzado. El archivo de salida es .\salida_t1_s7_windows.txt
+La transcripción ha comenzado. El archivo de salida es .\salida_t2_s7_windows.txt
 PS C:\Users\FaBBy\portaforlio-so-cushicagua-salazar\Semana 7> (Get-Process -Id $PID).Threads.Count
 12
 PS C:\Users\FaBBy\portaforlio-so-cushicagua-salazar\Semana 7> Get-Process | Sort-Object { $_.Threads.Count } -Descending |
