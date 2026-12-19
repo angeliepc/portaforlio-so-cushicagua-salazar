@@ -1,0 +1,27 @@
+== 1 · Lista de tareas ==
+Tareas leídas: 5
+
+== 2 · Lanzamiento (el shell hace fork + exec por cada una) ==
+[1] PID 792 PPID 791 sleep 2
+[2] PID 794 PPID 791 ls /etc > /dev/null
+[3] PID 797 PPID 791 grep -q root /etc/passwd
+[4] PID 799 PPID 791 ls /carpeta/que/no/existe
+ls: cannot access '/carpeta/que/no/existe': No such file or directory
+[5] PID 801 PPID 791 sleep 1; exit 3
+
+== 3 · Espera y códigos de salida ==
+[2] PID 794 terminó con código 0
+[3] PID 797 terminó con código 0
+[4] PID 799 terminó con código 2
+[5] PID 801 terminó con código 3
+[1] PID 792 terminó con código 0
+
+== 4 · Resumen ==
+N   PID      CÓDIGO DURACIÓN  TAREA
+1   792      0       2.0 s      sleep 2
+2   794      0       0.0 s      ls /etc > /dev/null
+3   797      0       0.0 s      grep -q root /etc/passwd
+4   799      2       0.0 s      ls /carpeta/que/no/existe
+5   801      3       1.0 s      sleep 1; exit 3
+
+VEREDICTO: FALLA · 2 de 5 tareas terminaron con código distinto de 0
